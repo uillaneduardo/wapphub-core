@@ -787,3 +787,11 @@ permanece não comprovado; remount por sessão igual corrigido e diagnóstico di
 Nenhuma fila/histórico/sessão WhatsApp alterados, nenhuma gravação/cookie/token
 solicitados ou registrados. Próximo: revisão humana dos PRs e autorização de
 publicação, seguida de homologação; executor não publica automaticamente.
+
+### 2026-12-26 — Auditoria de recuperação e diagnóstico
+
+Estado: IMPLEMENTADO_EM_BRANCH, validação de produção e homologação pendentes. Base Core 0d4356bc e Chat 39b7f414. Auditoria e plano em [AUDIT_CHAT_BAILEYS_20261226.md](AUDIT_CHAT_BAILEYS_20261226.md) e [CHAT_HISTORY_DIAGNOSTICS_PLAN_20261226.md](CHAT_HISTORY_DIAGNOSTICS_PLAN_20261226.md).
+
+O Chat passa a carregar a primeira página sem esperar os painéis opcionais, agrupa notificações de histórico e organiza o diagnóstico. Testes locais do Chat passaram com 485 casos, lint, typecheck e build. A auditoria anterior validou 155 testes do Provider e 25 testes unitários selecionados do Core. A suíte integrada do Core requer MariaDB/Redis isolados.
+
+Os P0 do Provider permanecem planejados para implementação. Não houve deploy, envio real, alteração de sessões ou transferência de repositórios. Próxima ação segura é revisar os PRs e medir a latência no homelab antes de atribuir a causa ao banco ou ao transporte.
